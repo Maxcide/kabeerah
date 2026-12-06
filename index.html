@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Made just for you 💛</title>
+<style>
+:root{--bg1:#ffe3ec;--bg2:#ffd1e3;--card:#ffffffd9;--ink:#4a1f35;--soft:#a14a73;--pri:#ff4d88;--pri2:#ff8fb3;--no:#8a7480;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1020;--bg2:#3d1630;--card:#4a1f3acc;--ink:#ffe8f1;--soft:#ffb3cf;--no:#c9a9b8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a1020;--bg2:#3d1630;--card:#4a1f3acc;--ink:#ffe8f1;--soft:#ffb3cf;--no:#c9a9b8;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Trebuchet MS",system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg1));background-size:300% 300%;animation:bg 12s ease infinite;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:16px}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.float{position:fixed;bottom:-40px;font-size:22px;opacity:.7;pointer-events:none;animation:rise linear forwards;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.card{position:relative;z-index:1;width:100%;max-width:420px;background:var(--card);backdrop-filter:blur(10px);border-radius:28px;padding:32px 24px;text-align:center;box-shadow:0 20px 50px #ff4d8838;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.big{font-size:56px;display:block;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+h1{font-size:26px;margin:10px 0}
+p.t{font-size:19px;line-height:1.5;min-height:92px;margin:10px 0 18px}
+.sub{color:var(--soft);font-size:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;transition:transform .2s}
+button:active{transform:scale(.94)}
+.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 8px 20px #ff4d8855}
+#yes{font-size:18px}
+#no{background:transparent;color:var(--no);border:2px dashed var(--no);padding:10px 18px;font-size:14px}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--pri2);opacity:.35}
+.dots i.on{opacity:1;transform:scale(1.4)}
+#warn{min-height:44px;font-size:15px;color:var(--soft);font-style:italic}
+#nag{margin-top:12px;max-height:150px;overflow:hidden;display:flex;flex-direction:column-reverse;gap:6px}
+#nag div{font-weight:700;color:var(--pri);animation:pop .4s}
+.hide{display:none}
+#letter{max-height:52vh;overflow-y:auto;text-align:left;padding:4px 6px;font-family:Georgia,"Times New Roman",serif}
+.ln{opacity:0;margin:0 0 14px;line-height:1.7;font-size:16.5px;animation:fade 1.1s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+#days button{padding:10px 0;background:var(--card);color:var(--ink);border:2px solid var(--pri2)}
+.when{display:inline-block;margin:6px 0 14px;padding:14px 22px;border-radius:20px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:21px;font-weight:700;box-shadow:0 8px 20px #ff4d8855;animation:pop .6s}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+body.rej{background:linear-gradient(135deg,#3b0a0a,#7a0f1d,#3b0a0a);background-size:300% 300%}
+body.rej .card{box-shadow:0 20px 50px #ff000066}
+body.rej h1{color:#e11d48}
+body.rej .float{filter:grayscale(1) brightness(.6)}
+#stamp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9;pointer-events:none;opacity:0;padding:16px}
+#stamp span{font:900 clamp(30px,10vw,60px)/1.1 "Trebuchet MS",system-ui,sans-serif;color:#ff2e4d;border:6px solid #ff2e4d;padding:10px 18px;border-radius:12px;transform:rotate(-12deg);background:#000a;letter-spacing:2px;text-align:center}
+#stamp.go{animation:stamp 1.2s ease-out}
+@keyframes stamp{0%{opacity:0;transform:scale(2.2)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<button id="mute" aria-label="Toggle sound" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:5;background:var(--card);color:var(--ink);padding:8px 12px;font-size:18px">🔊</button>
+<div id="stamp"><span id="stampt"></span></div>
+<main class="card" id="card">
+  <span class="big" id="emoji">💌</span>
+  <h1 id="title">Hey you…</h1>
+  <p class="t" id="text"></p>
+  <div id="warn" class="hide"></div>
+  <div class="row" id="row"><button class="pri" id="next">Tap to start ✨</button></div>
+  <div id="nag"></div>
+  <button id="back" class="hide" style="margin-top:14px;background:transparent;color:var(--soft);font-size:14px;padding:6px 14px">← Back</button>
+  <div class="dots" id="dots"></div>
+</main>
+<script>
+const HER=""; // optional: put her name here, e.g. "Amara"
+const steps=[
+ {e:"💌",h:"Hey you…",t:"I made this little something just for you. Go through it slowly, okay? 💛"},
+ {e:"💪",h:"You’re strong",t:"You’ve gotten through every hard day so far, and you make it look graceful. That kind of strength is rare."},
+ {e:"🧠",h:"You’re brilliant",t:"Your mind is sharp, your thoughts run deep, and honestly? It’s one of the most attractive things about you."},
+ {e:"🌸",h:"You’re sweet",t:"The way you care, the way you carry yourself… there’s a calm, gentle sweetness in you that’s so rare."},
+ {e:"🌈",h:"So confident",t:"You walk into every moment like you own it, and honestly, you do. That confidence looks incredible on you."},
+ {e:"😊",h:"Your smile",t:"It can change my whole day. So please, give me one right now. 😁"}
+];
+const $=id=>document.getElementById(id);
+let i=0,typing,noCount=0;
+const dots=$("dots");
+for(let k=0;k<=steps.length;k++)dots.appendChild(document.createElement("i"));
+function type(el,txt,speed=28,cb){clearInterval(typing);el.textContent="";let n=0;
+ typing=setInterval(()=>{el.textContent=txt.slice(0,++n);if(n>=txt.length){clearInterval(typing);cb&&cb()}},speed)}
+function show(k){
+ i=k;
+ $("row").innerHTML='<button class="pri" id="next"></button>';
+ $("next").onclick=()=>{ if(++i<steps.length)show(i); else question(); };
+ $("warn").classList.add("hide");$("nag").innerHTML="";noCount=0;document.body.classList.remove("rej");
+ $("back").classList.toggle("hide",k===0);
+ [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===k));
+ const s=steps[k];$("emoji").textContent=s.e;$("title").textContent=(k===0&&HER)?"Hey "+HER+"…":s.h;type($("text"),s.t);
+ $("next").textContent=k===0?"Tap to start ✨":"Next 💕";
+}
+$("back").onclick=()=>{ if(i>0)show(i-1); };
+function question(){
+ $("back").classList.remove("hide");
+ [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===steps.length));
+ $("emoji").textContent="🥺";$("title").textContent="One last thing…";
+ type($("text"),"So tell me… when are you finally going on a date with me? Will you go out with me soon? 🌹");
+ $("row").innerHTML='<button class="pri" id="yes">Yes 💖</button><button id="no">No</button>';
+ $("yes").onclick=yes;$("no").onclick=no;
+ const w=$("warn");w.classList.remove("hide");
+ setTimeout(()=>{ if(i===steps.length)type(w,"Psst… if you click No, something will happen 👀 But if you click Yes… 💕",30)},2600);
+}
+const nos=["Rejected 🚫","Rejected again 💔","Still rejected 😌","‘No’ is not accepted 🙅","Error 404: ‘No’ not found"];
+const nags=["You’re going out on a date with me now 😌","You go with me now 🥰","“Do what I told you to do, and I told you to do it.” 😌 Say YES!","You go with me now!! 😤","Go on a date with me now 🥺","You. Go. With. Me. Now. 💘"];
+function no(){
+ noCount++;const b=$("no"),y=$("yes");
+ b.textContent=nos[Math.min(noCount-1,nos.length-1)];
+ $("card").classList.remove("shake");void $("card").offsetWidth;$("card").classList.add("shake");
+ $("emoji").textContent=["😏","🥹","😤","🫠","😭"][noCount%5];
+ $("title").textContent="REJECTED 🚫";
+ y.style.transform="scale("+Math.min(1+noCount*.18,2.2)+")";y.style.margin=(noCount*4)+"px";
+ $("text").textContent="You’re going on a date with me. Say yes. 😌";
+ const d=document.createElement("div");d.textContent=nags[noCount%nags.length];$("nag").prepend(d);
+ document.body.classList.add("rej");
+ const stp=["REJECTED 🚫","OPTION NOT AVAILABLE","ACCESS DENIED ⛔","REJECTED AGAIN 💔","ERROR 404: ‘NO’ NOT FOUND"];
+ $("stampt").textContent=stp[(noCount-1)%stp.length];
+ const sg=$("stamp");sg.classList.remove("go");void sg.offsetWidth;sg.classList.add("go");
+ tone(120,0,.35,.15,"sawtooth");tone(196,.05,.3,.15,"triangle");
+}
+function yes(){
+ document.body.classList.remove("rej");$("row").innerHTML="";$("nag").innerHTML="";$("warn").classList.add("hide");$("dots").classList.add("hide");$("back").classList.add("hide");
+ $("emoji").textContent="🥳";$("title").textContent="YAYYY!! 🎉💖";
+ type($("text"),"I knew it!! 😭💛 You just made my whole year. Now take a screenshot of this screen and send it to me 📸 — that’s your official YES!");
+ for(let k=0;k<6;k++)setTimeout(()=>hearts(12),k*500);
+ setTimeout(chime,150);
+ setTimeout(()=>{$("row").innerHTML='<button class="pri" id="nx2">Next: pick our date 📅</button>';$("nx2").onclick=pickMonth},6000);
+}
+function hearts(n){
+ const set=["💖","💕","💗","🌸","✨","💛","🌷"];
+ for(let k=0;k<n;k++){const h=document.createElement("span");h.className="float";
+  h.textContent=set[Math.random()*set.length|0];h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(16+Math.random()*28)+"px";h.style.animationDuration=(4+Math.random()*5)+"s";
+  document.body.appendChild(h);setTimeout(()=>h.remove(),9500)}
+}
+let ac,muted=false;
+function tone(f,t=0,d=.18,v=.12,type="sine"){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+t;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const ping=()=>{tone(1320,0,.22);tone(1760,.08,.3,.08)};
+const chime=()=>[784,988,1175,1568].forEach((f,k)=>tone(f,k*.12,.5));
+document.addEventListener("click",e=>{if(e.target.closest("button")&&e.target.id!=="mute")ping()});
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
+function pickMonth(){
+ $("emoji").textContent="📅";$("title").textContent="So… when? 😌";
+ type($("text"),"When should our date be? Pick a month 💕");
+ $("row").innerHTML='<button class="pri" id="dec">December 🎄</button><button class="pri" id="jan">January ✨</button>';
+ $("dec").onclick=()=>locked("December 🎄");$("jan").onclick=()=>locked("January 🗓️");
+}
+function pickDay(){
+ $("emoji").textContent="🎄";$("title").textContent="Which day in December?";
+ type($("text"),"Pick the day you like 💕");
+ $("row").innerHTML="";
+ const g=document.createElement("div");g.id="days";
+ for(let d=7;d<=31;d++){const b=document.createElement("button");b.textContent=d;
+  b.onclick=()=>{const w=new Date(2026,11,d).toLocaleDateString("en-US",{weekday:"long"});locked("December "+d+" · "+w)};g.appendChild(b)}
+ $("row").appendChild(g);
+}
+function locked(label){
+ $("emoji").textContent="🥰";$("title").textContent="Date locked 🔒";
+ $("row").innerHTML="";
+ const w=document.createElement("div");w.className="when";w.id="when";w.textContent="📅 "+label;$("text").after(w);
+ const sl=document.createElement("div");sl.className="sub";sl.id="seal";sl.style.marginBottom="12px";sl.textContent="Sealed "+new Date().toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"});w.after(sl);
+ type($("text"),"It’s official now. Take a screenshot of this screen and send it to me 📸");
+ hearts(16);setTimeout(chime,150);
+ setTimeout(()=>{$("row").innerHTML='<button class="pri" id="lt">💌 Tap to read your letter</button>';$("lt").onclick=openLetter},5500);
+}
+const letter=["Hey "+(HER||"you")+",",
+"If you’re reading this, you said yes. And I’m sitting here smiling at my phone like I just won something. Honestly, I think I did. 🥹",
+"Let me tell you what I see when I look at you. I see a woman who knows exactly who she is. You walk into every moment like you belong in it, because you do. That confidence isn’t loud, it’s steady, and it’s one of the most attractive things I’ve ever seen.",
+"Your mind is something else. The way you think, the way you see straight through things, the way you hold your own. I could listen to you for hours and still want more.",
+"And somehow you’re soft too. You’re kind in a way that’s never for show. Strong and gentle together is rare, and you carry both so naturally.",
+"I never wanted you to be anyone different. Everything about you, exactly as you are, is what caught me. All I want is to stand beside that, not change a thing.",
+"I’m not asking for forever today. I’m asking for one day: you, me, easy laughter, and a conversation neither of us wants to end. I just want to see you smile in person, and I’ll do my very best to be the reason.",
+"Remember what I told you? That you’d be mine. I promise you, I will win. 😌",
+"Yours, soon 💛"];
+function openLetter(){
+ $("row").innerHTML="";$("text").classList.add("hide");if($("when"))$("when").remove();if($("seal"))$("seal").remove();
+ $("emoji").textContent="💌";$("title").textContent="For you 💛";
+ const box=document.createElement("div");box.id="letter";
+ letter.forEach((s,k)=>{const p=document.createElement("p");p.className="ln";p.textContent=s;p.style.animationDelay=(k*1.6+.3)+"s";box.appendChild(p)});
+ $("title").after(box);hearts(18);
+}
+setInterval(()=>hearts(1),900);
+show(0);
+</script>
+</body>
+</html>
